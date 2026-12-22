@@ -1,8 +1,10 @@
 // Author: 书童. Hourly SOL paper bot: washout dip-buy, long only.
-// Buy when 12-bar return < -4% and close 3% under 24-bar mean; exit back at
-// the mean, -6% stop, or +8% take-profit. Deterministic float math.
+// Buy when the 12-bar return is under -4% and close sits 3% under the
+// 24-bar mean; exit back at the mean, -6% stop, or +8% take-profit. Paper only.
 import { BPS, runBars, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
+
 const hist = new Map<string, number[]>();
+
 await runBars({
   onBatch(state, batch) {
     const fresh = new Set<string>();
